@@ -456,8 +456,9 @@ Get-CimInstance -ClassName Win32_LogicalDisk | Where-Object {$_.DriveType -eq 3}
         # to-do: check is KeyProtectedID exist
 
         #PSObject.Properties.Name
-        #Write-Host "#####" -ForegroundColor Red
-        #($bitLockerInfo.KeyProtector | Where-Object KeyProtectorType -eq "RecoveryPassword").PSObject.Properties.Name.Contains("KeyProtectorId")
+        Write-Host "#####" -ForegroundColor Red
+        ($bitLockerInfo.KeyProtector | Where-Object KeyProtectorType -eq "RecoveryPassword").PSObject.Properties.Name
+        ($bitLockerInfo.KeyProtector | Where-Object KeyProtectorType -eq "RecoveryPassword").PSObject.Properties.Name.Contains("KeyProtectorId")
         #""
 
         if (($bitLockerInfo.KeyProtector | Where-Object KeyProtectorType -eq "RecoveryPassword").PSObject.Properties.Name.Contains("KeyProtectorId")) {
