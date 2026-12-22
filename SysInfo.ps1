@@ -136,7 +136,8 @@ $LoggedOnUser | Group-Object UserName, LogonType | ForEach-Object {
 ""
 
 #Get-CimInstance -ClassName win32_process -Filter "Name like 'explorer.exe'" | % {"User name: {0}:   StartTime: {1}" -f ((Invoke-CimMethod $_ -MethodName GetOwner).Domain+"\"+(Invoke-CimMethod $_ -MethodName GetOwner).User),$_.CreationDate}
-$RemotingUsers = Get-CimInstance -ClassName Win32_Process -Filter "Name='wsmprovhost.exe'" -ComputerName $Computer | ForEach-Object {
+#$RemotingUsers = Get-CimInstance -ClassName Win32_Process -Filter "Name='wsmprovhost.exe'" -ComputerName $Computer | ForEach-Object {
+$RemotingUsers = Get-CimInstance -ClassName Win32_Process -Filter "Name='wsmprovhost.exe'" | ForEach-Object {
     $Owner = Invoke-CimMethod -InputObject $_ -MethodName GetOwner
     [PSCustomObject]@{
         User       = $Owner.User
@@ -618,6 +619,22 @@ Get-CimInstance -ClassName Win32_Printer | Where-Object DriverName -ne "Remote D
 }
 
 #Get-CimInstance -ClassName Win32_TCPIPPrinterPort
+
+#if (get-cimInstance -ClassName win32_battery) {"jest"} else {"brak"}
+#Get-CimInstance -Namespace root\wmi -ClassName BatteryStatus
+<#
+if (Get-CimInstance -ClassName Win32_Battery) {
+    Write-Host "BATTERY:" -ForegroundColor Cyan
+    Get-CimInstance -ClassName Win32_Battery | ForEach-Object {
+        "  {0,-16}: {1}" -f "Status",$_.Status
+        "  {0,-16}: {1} %" -f "Life percent",$_.EstimatedChargeRemaining
+        "  {0,-16}: {1} m" -f "Life remaining",$_.EstimatedRunTime
+        "  {0,-16}: {1}" -f "PowerOnLine",( Get-CimInstance -Namespace root\wmi -ClassName BatteryStatus).PowerOnline
+
+        ""
+    }
+}
+#>
 
 Write-Host "----------------------------------------------------------------------------------------------------"
 "PSVersion: {0}, PSEdition: {1}, CLR: {2}" -f $PSVersionTable.PSVersion,$PSVersionTable.PSEdition,[System.Environment]::Version.ToString() | Write-Host -ForegroundColor DarkGray
