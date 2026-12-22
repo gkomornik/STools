@@ -201,46 +201,34 @@ ForEach-Object {
 }#>
 
 Write-Host "VIDEO CARD:" -ForegroundColor Cyan
-$nvidia=$null
+$nvidia=$false
 Get-CimInstance -ClassName Win32_VideoController | ForEach-Object {
     #"  {0,-20}: {1,-40} VRAM: {2} GB" -f "Model",$_.Name,[Math]::Round( ($_.AdapterRAM / 1GB), 2)
     "  {0,-16}: {1}" -f "Name",$_.Name
 
     # check if is nvidia
-    $nvidia=$_.Name.ToString().ToUpper().Contains("NVIDIA")
+    if (!$nvidia) {
+        $nvidia=$_.Name.ToString().ToUpper().Contains("NVIDIA")
+    }
 }
 #"Graphic card`t`t: {0} | VRAM: {1} GB" -f (Get-CimInstance Win32_VideoController).Name,([Math]::Round((Get-CimInstance Win32_VideoController).AdapterRam / 1GB, 2))
 #"Graphic card`t`t: {0}" -f (Get-CimInstance Win32_VideoController).Name
 ""
 
 #"nvidia: {0}" -f $nvidia
-
 if ($nvidia) {
     try {
         $nvidia_info=(nvidia-smi --query-gpu=name,memory.total,memory.reserved,memory.used,memory.free,utilization.gpu --format=csv)
     }
     catch {
         $NV_ERROR=$true
-        <#Do this if a terminating exception happens#>
     }
-
-    <#
-    if ($NV_ERROR) {
-    "Command 'nvidia-smi' not exits"
-    exit 1
-    }
-
-    if ($LASTEXITCODE) {
-    "Wrong parameters"
-    exit 2
-    }
-    #>
 
     if (!$NV_ERROR -and $LASTEXITCODE -eq 0) {
         Write-Host "NVIDIA-SMI:" -ForegroundColor Cyan
         (ConvertFrom-Csv $nvidia_info) | ForEach-Object {
         #"Name: {0}`nMemory total: {1}`nMemory reserved: {2}`nMemory used: {3}`nMemory free: {4}`nUtilization: {5}" -f $_.name,$_."memory.total [MiB]",$_."memory.reserved [MiB]",$_."memory.used [MiB]",$_."memory.free [MiB]",$_."utilization.gpu [%]"
-        "{0,-16}: {1}" -f "  Name",$_.name
+        "{0,-18}: {1}" -f "  Name",$_.name
         "{0,20}{1,-20}: {2}" -f " ","Memory total",$_."memory.total [MiB]"
         "{0,20}{1,-20}: {2}" -f " ","Memory reserved",$_."memory.reserved [MiB]"
         "{0,20}{1,-20}: {2}" -f " ","Memory used",$_."memory.used [MiB]"
