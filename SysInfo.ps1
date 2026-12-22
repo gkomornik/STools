@@ -240,7 +240,7 @@ if ($nvidia) {
         Write-Host "NVIDIA-SMI:" -ForegroundColor Cyan
         (ConvertFrom-Csv $nvidia_info) | ForEach-Object {
         #"Name: {0}`nMemory total: {1}`nMemory reserved: {2}`nMemory used: {3}`nMemory free: {4}`nUtilization: {5}" -f $_.name,$_."memory.total [MiB]",$_."memory.reserved [MiB]",$_."memory.used [MiB]",$_."memory.free [MiB]",$_."utilization.gpu [%]"
-        "{0,-20}: {1}" -f "  Name",$_.name
+        "{0,-18}: {1}" -f "  Name",$_.name
         "{0,20}{1,-20}: {2}" -f " ","Memory total",$_."memory.total [MiB]"
         "{0,20}{1,-20}: {2}" -f " ","Memory reserved",$_."memory.reserved [MiB]"
         "{0,20}{1,-20}: {2}" -f " ","Memory used",$_."memory.used [MiB]"
