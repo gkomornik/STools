@@ -213,7 +213,7 @@ Get-CimInstance -ClassName Win32_VideoController | ForEach-Object {
 #"Graphic card`t`t: {0}" -f (Get-CimInstance Win32_VideoController).Name
 ""
 
-"nvidia: {0}" -f $nvidia
+#"nvidia: {0}" -f $nvidia
 
 if ($nvidia) {
     try {
