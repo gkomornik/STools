@@ -202,6 +202,7 @@ ForEach-Object {
 
 Write-Host "VIDEO CARD:" -ForegroundColor Cyan
 $nvidia=$false
+$NV_ERROR=$false
 Get-CimInstance -ClassName Win32_VideoController | ForEach-Object {
     #"  {0,-20}: {1,-40} VRAM: {2} GB" -f "Model",$_.Name,[Math]::Round( ($_.AdapterRAM / 1GB), 2)
     "  {0,-16}: {1}" -f "Name",$_.Name
@@ -234,13 +235,9 @@ if ($nvidia) {
         "{0,20}{1,-20}: {2}" -f " ","Memory used",$_."memory.used [MiB]"
         "{0,20}{1,-20}: {2}" -f " ","Memory free",$_."memory.free [MiB]"
         "{0,20}{1,-20}: {2}" -f " ","Utilization",$_."utilization.gpu [%]"
-    }
+        }
     ""
-}
-
-
-
-
+    }
 }
 
 
